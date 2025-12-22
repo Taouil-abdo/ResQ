@@ -1,0 +1,98 @@
+Contexte du projet
+1. Contexte et Objectifs
+ResQ est une solution de dispatching d'ambulances. L'objectif de ce projet est de développer l'interface frontend permettant aux opérateurs de régulation de gérer la flotte d'ambulances et les incidents d'urgence. L'application doit offrir une visualisation cartographique claire, une gestion intuitive des interventions, et des outils d'aide à la décision.
+
+2. Périmètre Fonctionnel
+A. Cartographie Interactive (Cœur du système)
+Visualisation Flotte : Affichage de la dernière position connue des ambulances.
+Incidents : Marqueurs visuels distincts selon la gravité (Code couleur).
+Interactions : Popups d'information au clic (Détails ambulance/incident).
+Outils : Filtres d'affichage, zoom, centrage automatique.
+B. Gestion des Incidents
+Création : Formulaire de saisie d'incident (Adresse, Patient, Gravité).
+Assignation : Interface pour affecter une ambulance disponible à un incident (calcul de distance/ETA).
+Suivi : Mise à jour des statuts (En attente -> En cours -> Terminé).
+C. Dashboard & Monitoring
+KPIs : Nombre d'ambulances disponibles, incidents en cours, temps de réponse moyen.
+Graphiques : Visualisation de la charge de travail et des performances.
+Flux d'activité : Historique récent des actions.
+D. Gestion de Flotte
+Liste tabulaire des véhicules avec statuts, équipements et équipages.
+Modification des statuts (En service, Pause, Maintenance).
+3. Stack Technique Imposée
+React + TypeScript et Vite
+Redux Toolkit
+TanStack Query
+React-Leaflet
+Tailwind CSS + Shadcn/ui
+React Hook Form
+JSON Server
+4. Conception Technique
+Architecture
+SPA (Single Page Application) : Navigation fluide sans rechargement de page.
+Component-Based : Découpage atomique des interfaces (Atoms, Molecules, Organisms).
+Unidirectional Data Flow : Flux de données prévisible via Redux.
+Sécurité & Best Practices
+Validation : Utilisation stricte de Zod pour valider les entrées et les appels API.
+Environnement : Ségrégation des configurations via .env.
+Performance : Lazy loading des composants lourds (ex: cartes)
+5. User Stories
+Régulateur
+En tant que régulateur, je veux voir la position de toutes les ambulances sur une carte.
+En tant que régulateur, je veux créer un nouvel incident avec une adresse et un niveau de gravité.
+En tant que régulateur, je veux assigner l'ambulance la plus proche à un incident en attente.
+En tant que régulateur, je veux filtrer les ambulances par statut (Disponible, Occupé) pour identifier rapidement les ressources libres.
+En tant que régulateur, je veux pouvoir modifier le statut d'une ambulance manuellement si nécessaire (ex: pause déjeuner).
+En tant que régulateur, je veux visualiser l'historique des incidents terminés pour analyser la performance.
+En tant que régulateur, je veux recevoir une notification visuelle lorsqu'un incident critique est créé.
+Chef de Parc
+En tant que chef de parc, je veux voir l'état de la flotte (maintenance, pannes) pour gérer la disponibilité des véhicules.
+En tant que chef de parc, je veux ajouter ou retirer un véhicule de la flotte active.
+6. Architecture des Pages et Composants
+Structure Globale
+L'application est structurée autour d'un layout principal comprenant une barre de navigation et une zone de contenu principal.
+
+Pages Principales
+Dashboard (/)
+
+Rôle : Vue d'ensemble de l'activité.
+Composants Clés :
+KPIGrid : Grille de cartes statistiques (Incidents actifs, Ambulances libres, etc.).
+ActivityFeed : Liste déroulante des dernières actions (Assignations, Changements de statut).
+PerformanceChart : Graphique simple (Recharts) montrant le volume d'incidents par heure.
+Dispatch Map (/map)
+
+Rôle : Interface opérationnelle principale.
+Composants Clés :
+MapContainer (Leaflet) : Fond de carte.
+AmbulanceMarker : Marqueur personnalisé avec rotation et couleur selon statut.
+IncidentMarker : Marqueur pulsant pour les urgences.
+DispatchPanel : Volet latéral rétractable pour gérer l'incident sélectionné.
+AmbulanceFilter : Boutons pour filtrer l'affichage sur la carte.
+Gestion Flotte (/fleet)
+
+Rôle : Administration des véhicules.
+Composants Clés :
+AmbulanceTable : Tableau triable (TanStack Table ou Shadcn Table) listant tous les véhicules.
+StatusBadge : Badge coloré indiquant l'état (En service, Maintenance, etc.).
+AddAmbulanceDialog : Modale de formulaire pour ajouter un véhicule.
+Historique Incidents (/incidents)
+
+Rôle : Journal des interventions passées.
+Composants Clés :
+IncidentList : Liste détaillée avec filtres par date et gravité.
+IncidentDetails : Vue détaillée d'une intervention passée.
+Composants Réutilisables (UI Kit)
+Button, Input, Select : Composants de base stylisés.
+StatusIndicator : Pastille de couleur normalisée pour les statuts.
+Loader : Indicateur de chargement global.
+Modal : Wrapper générique pour les dialogues.
+7. Données de Simulation
+Le projet utilise json-server pour simuler une API REST complète.
+
+Installation et Lancement
+npm install -g json-server
+json-server --watch db.json --port 5000
+Structure du fichier
+db.json
+Le fichier doit respecter une structure pour correspondre au diagramme de classes

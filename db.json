@@ -1,0 +1,198 @@
+{
+  "ambulances": [
+    {
+      "id": "2",
+      "name": "AMB-02",
+      "status": "BUSY",
+      "lat": 48.8606,
+      "lng": 2.3376,
+      "type": "BLS",
+      "crew": [
+        "Mike Ross",
+        "Rachel Zane"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "AMB-03",
+      "status": "AVAILABLE",
+      "lat": 48.8529,
+      "lng": 2.3499,
+      "type": "ALS",
+      "crew": [
+        "Harvey Specter"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "1",
+      "address": "123 Champs-Élysées, Paris",
+      "patientName": "Alice Martin",
+      "severity": "CRITICAL",
+      "status": "IN_PROGRESS",
+      "lat": 48.8698,
+      "lng": 2.3075,
+      "assignedAmbulanceId": "4",
+      "createdAt": "2023-10-27T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "address": "45 Rue du Commerce, Paris",
+      "patientName": "Bob Dupont",
+      "severity": "MODERATE",
+      "status": "PENDING",
+      "lat": 48.845,
+      "lng": 2.295,
+      "assignedAmbulanceId": null,
+      "createdAt": "2023-10-27T10:30:00Z"
+    },
+    {
+      "id": "3",
+      "address": "10 Avenue Montaigne, Paris",
+      "patientName": "Charlie Brown",
+      "severity": "LOW",
+      "status": "COMPLETED",
+      "lat": 48.866,
+      "lng": 2.305,
+      "assignedAmbulanceId": 1,
+      "createdAt": "2023-10-26T14:00:00Z",
+      "resolvedAt": "2023-10-26T15:00:00Z"
+    },
+    {
+      "id": "28e7",
+      "address": "45 Rue du Commerce, Paris",
+      "patientName": "Bob Dupont",
+      "severity": "MODERATE",
+      "status": "IN_PROGRESS",
+      "lat": 48.8566,
+      "lng": 2.3522,
+      "assignedAmbulanceId": "1",
+      "createdAt": "2025-11-28T08:38:52.743Z"
+    },
+    {
+      "id": "369e",
+      "address": "45 Rue du Commerce, Paris",
+      "patientName": "Bob Dupont",
+      "severity": "MODERATE",
+      "status": "PENDING",
+      "lat": 48.8641860775335,
+      "lng": 2.3894399866928966,
+      "assignedAmbulanceId": null,
+      "createdAt": "2025-11-28T10:54:25.709Z"
+    },
+    {
+      "id": "ff1e",
+      "address": "126 Welch BranchDanamouth",
+      "patientName": "Taouil Abdelatif",
+      "severity": "MODERATE",
+      "status": "PENDING",
+      "lat": 48.825694140299376,
+      "lng": 2.378939339827496,
+      "assignedAmbulanceId": null,
+      "createdAt": "2025-11-28T11:12:33.220Z"
+    },
+    {
+      "id": "1572",
+      "address": "125 Welch BranchDanamouth",
+      "patientName": "dfef",
+      "severity": "LOW",
+      "status": "PENDING",
+      "lat": 48.85570275588902,
+      "lng": 2.3719614292312077,
+      "assignedAmbulanceId": null,
+      "createdAt": "2025-11-28T11:24:49.046Z"
+    },
+    {
+      "id": "b5e2",
+      "address": "126 Welch BranchDanamouth",
+      "patientName": "Taouil Abdelatif",
+      "severity": "CRITICAL",
+      "status": "IN_PROGRESS",
+      "lat": 48.899893669729856,
+      "lng": 2.4006686332228866,
+      "assignedAmbulanceId": "1",
+      "createdAt": "2025-12-06T13:57:00.708Z"
+    },
+    {
+      "id": "96af",
+      "address": "Qui eos veniam dol",
+      "patientName": "Macaulay Weiss",
+      "severity": "LOW",
+      "status": "PENDING",
+      "lat": 48.85495620325965,
+      "lng": 2.350579926336797,
+      "assignedAmbulanceId": null,
+      "createdAt": "2025-12-06T22:13:39.953Z"
+    },
+    {
+      "id": "d039",
+      "address": "Voluptas est cillum ",
+      "patientName": "Fiona Cortez",
+      "severity": "MODERATE",
+      "status": "PENDING",
+      "lat": 48.87164875212938,
+      "lng": 2.398773116663069,
+      "assignedAmbulanceId": null,
+      "createdAt": "2025-12-06T22:43:51.234Z"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "1",
+      "type": "INCIDENT_CREATED",
+      "message": "New critical incident at 123 Champs-Élysées",
+      "timestamp": "2023-10-27T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "type": "AMBULANCE_ASSIGNED",
+      "message": "AMB-02 assigned to incident #1",
+      "timestamp": "2023-10-27T10:05:00Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin User",
+      "email": "admin@resq.com",
+      "password": "admin123",
+      "role": "regulator"
+    },
+    {
+      "id": "1764172885929",
+      "name": "New User",
+      "email": "newuser@resq.com",
+      "password": "newpass123",
+      "role": "regulator"
+    },
+    {
+      "id": "1764316654545",
+      "name": "Joelle Buck",
+      "email": "nubucymuk@mailinator.com",
+      "password": "nubucymuk@mailinator.com",
+      "role": "regulator"
+    },
+    {
+      "id": "1765027353445",
+      "name": "Lois Rogers",
+      "email": "jyce@mailinator.com",
+      "password": "jyce@mailinator.com",
+      "role": "parcChef"
+    },
+    {
+      "id": "1765058902677",
+      "name": "Lavinia Whitley",
+      "email": "fuvijaqyq@mailinator.com",
+      "password": "fuvijaqyq@mailinator.com",
+      "role": "regulator"
+    },
+    {
+      "id": "1766415772298",
+      "name": "Abra Randall",
+      "email": "rita@mailinator.com",
+      "password": "rita@mailinator.com",
+      "role": "regulator"
+    }
+  ]
+}
